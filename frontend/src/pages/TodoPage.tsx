@@ -10,26 +10,26 @@ export const TodoPage: React.FC = () => {
 
   const { data: todos = [] } = useQuery({
     queryKey: ["todos"],
-    queryFn: async () => (await axiosClient.get("/todos")).data
+    queryFn: async () => (await axiosClient.get("/api/todos")).data
   });
 
   const [text, setText] = useState("");
 
   const createMutation = useMutation({
     mutationFn: async (data: any) =>
-      (await axiosClient.post("/todos", data)).data,
+      (await axiosClient.post("/api/todos", data)).data,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["todos"] })
   });
 
   const toggleMutation = useMutation({
     mutationFn: async (id: string) =>
-      (await axiosClient.patch(`/todos/${id}/toggle`)).data,
+      (await axiosClient.patch(`/api/todos/${id}/toggle`)).data,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["todos"] })
   });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) =>
-      (await axiosClient.delete(`/todos/${id}`)).data,
+      (await axiosClient.delete(`/api/todos/${id}`)).data,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["todos"] })
   });
 

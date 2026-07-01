@@ -10,13 +10,13 @@ import { z } from "zod";
 
 // REGISTER
 export const registerRequest = async (data: RegisterInput) => {
-  const res = await axiosClient.post("/auth/register", data);
+  const res = await axiosClient.post("/api/auth/register", data);
   return authResponseSchema.parse(res.data);
 };
 
 // LOGIN
 export const loginRequest = async (data: LoginInput) => {
-  const res = await axiosClient.post("/auth/login", data);
+  const res = await axiosClient.post("/api/auth/login", data);
   return authResponseSchema.parse(res.data);
 };
 

@@ -9,7 +9,13 @@ import { errorHandler } from "./middleware/errorHandler";
 export const app = express();
 
 // Middlewares
-app.use(cors());               // allow frontend
+const corsOptions = {
+    origin: 'http://localhost:3000', // frontend origin
+    credentials: true, // allow cookies/auth headers
+    // methods: 'GET,POST', // Allow only specific HTTP methods
+    // allowedHeaders: 'Content-Type,Authorization' // Allow specific headers
+};
+app.use(cors(corsOptions));     // allow frontend
 app.use(express.json());       // parse JSON
 app.use(morgan("dev"));        // HTTP logging
 

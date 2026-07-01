@@ -35,11 +35,11 @@ export const LoginPage = () => {
           
           {/* Email */}
           <div>
-            <label className="text-m text-gray-300">Email</label>
+            <label className="text-m text-black">Email</label>
             <input
               type="email"
               {...register("email")}
-              className="w-full glow-input p-3 rounded-xl mt-1"
+              className="w-full glow-input p-3 rounded-xl mt-1 text-black"
             />
             {errors.email && <p className="text-red-400 text-xs">{errors.email.message}</p>}
           </div>
@@ -48,9 +48,9 @@ export const LoginPage = () => {
           <div>
             <label className="text-m text-gray-300">Password</label>
             <input
-              type="password"
+              type="text"
               {...register("password")}
-              className="w-full glow-input p-3 rounded-xl mt-1"
+              className="w-full glow-input p-3 rounded-xl mt-1 text-black"
             />
             {errors.password && <p className="text-red-400 text-xs">{errors.password.message}</p>}
           </div>

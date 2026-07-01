@@ -5,7 +5,7 @@ import { User } from "../models/User";
 // GET all todos
 export const getTodos = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).userId;
+    const userId = (req as any).user.userId;
 
     const todos = await Todo.find({ userId }).sort({ createdAt: -1 });
 
@@ -18,9 +18,10 @@ export const getTodos = async (req: Request, res: Response) => {
 // CREATE a new todo
 export const createTodo = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).userId;
+    const userId = (req as any).user.userId;
     const { title, description, estimatedMinutes } = req.body;
-
+console.log(req.body);
+console.log("userId:", userId);
     const newTodo = await Todo.create({
       userId,
       title,
@@ -38,7 +39,8 @@ export const createTodo = async (req: Request, res: Response) => {
 // TOGGLE completed/unfinished
 export const toggleTodo = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).userId;
+    // auth middleware attaches user object, grab userId from there
+    const userId = (req as any).user?.userId;
 
     const todo = await Todo.findOne({ _id: req.params.id, userId });
 
@@ -56,7 +58,7 @@ export const toggleTodo = async (req: Request, res: Response) => {
 // DELETE todo
 export const deleteTodo = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).userId;
+    const userId = (req as any).user?.userId;
 
     await Todo.deleteOne({ _id: req.params.id, userId });
 

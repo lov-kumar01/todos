@@ -10,30 +10,30 @@ import {
 
 // Get todos
 export const fetchTodos = async () => {
-  const res = await axiosClient.get("/todos");
+  const res = await axiosClient.get("/api/todos");
   return todoListSchema.parse(res.data);
 };
 
 // Create todo
 export const createTodoRequest = async (data: CreateTodoInput) => {
-  const res = await axiosClient.post("/todos", data);
+  const res = await axiosClient.post("/api/todos", data);
   return todoSchema.parse(res.data);
 };
 
 // Update todo
 export const updateTodoRequest = async (id: string, data: UpdateTodoInput) => {
-  const res = await axiosClient.put(`/todos/${id}`, data);
+  const res = await axiosClient.put(`/api/todos/${id}`, data);
   return todoSchema.parse(res.data);
 };
 
 // Delete todo
 export const deleteTodoRequest = async (id: string) => {
-  const res = await axiosClient.delete(`/todos/${id}`);
+  const res = await axiosClient.delete(`/api/todos/${id}`);
   return res.data as { message: string };
 };
 
 // Toggle completion state
 export const toggleTodoRequest = async (id: string) => {
-  const res = await axiosClient.patch(`/todos/${id}/toggle`);
+  const res = await axiosClient.patch(`/api/todos/${id}/toggle`);
   return todoSchema.parse(res.data);
 };
